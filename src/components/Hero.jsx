@@ -18,22 +18,12 @@ export default function Hero() {
               alt="Charan Sri Dev - Nothing Theme Portrait"
               className="w-full h-auto object-cover rounded-xl grayscale contrast-125 filter"
             />
-            <div className="mt-3 flex justify-end items-center px-2 font-mono text-[10px] text-white/50 tracking-wider">
-              <span className="flex items-center gap-1">
-                <span className="w-1.5 h-1.5 bg-red-500 rounded-full animate-pulse"></span>
-                LIVE_FEED
-              </span>
-            </div>
+            <div className="mt-3 flex justify-end items-center px-2 font-mono text-[10px] text-white/50 tracking-wider"></div>
           </div>
         </div>
 
         <div className="w-full lg:w-1/2 space-y-8 order-1 lg:order-2">
-          <div className="flex items-center gap-3">
-            <span className="status-dot"></span>
-            <span className="font-label-caps text-label-caps text-white/60">
-              SYSTEM_ACTIVE
-            </span>
-          </div>
+          <div className="flex items-center gap-3"></div>
           <h1 className="font-headline-xl text-[64px] md:text-[100px] xl:text-[120px] text-white leading-none uppercase dot-matrix tracking-tighter">
             Charan
             <br />
@@ -45,12 +35,6 @@ export default function Hero() {
             autonomous AI Agents and workflow | <br /> | Trying to solve
             Realworld Problems with Software |
           </p>
-          <div className="pt-4">
-            <button className="px-8 py-3 rounded-full border border-white text-white font-label-caps text-label-caps hover:bg-white/10 active:scale-[0.98] transition-all flex items-center gap-2 group">
-              <span className="w-1.5 h-1.5 bg-secondary-container rounded-full group-active:bg-white transition-colors"></span>
-              [ VIEW LOG ]
-            </button>
-          </div>
         </div>
       </div>
       {/* Structural Grid Lines Decor */}
