@@ -1,121 +1,210 @@
-export default function Specs() {
-  const WebStack = [
-    "React",
-    "Node.js",
-    "Express",
-    "MongoDB",
-    "HTML",
-    "CSS",
-    "JS",
-    "BootStrap",
-    "TailWind CSS",
-  ];
+import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Marquee } from "@/components/marquee";
+import { projects } from "../data/projectsData";
+
+const skillLogos = [
+  { src: "/logos/python.svg", alt: "Python", projectSlugs: ["n8n-automations"] },
+  { src: "/logos/cplusplus.svg", alt: "C++", projectSlugs: [], fallback: "Core Logic & DSA" },
+  { src: "/logos/n8n.svg", alt: "n8n", projectSlugs: ["n8n-automations"] },
+  { src: "/logos/langchain.svg", alt: "LangChain", projectSlugs: ["n8n-automations"] },
+  { src: "/logos/react.svg", alt: "React", projectSlugs: ["policypay"] },
+  { src: "/logos/nodejs.svg", alt: "Node.js", projectSlugs: ["policypay"] },
+  { src: "/logos/express.svg", alt: "Express", projectSlugs: ["policypay"] },
+  { src: "/logos/mongodb.svg", alt: "MongoDB", projectSlugs: ["policypay"] },
+  { src: "/logos/html5.svg", alt: "HTML5", projectSlugs: ["policypay"] },
+  { src: "/logos/css.svg", alt: "CSS3", projectSlugs: ["policypay"] },
+  { src: "/logos/javascript.svg", alt: "JavaScript", projectSlugs: ["policypay"] },
+  { src: "/logos/bootstrap.svg", alt: "Bootstrap", projectSlugs: [], fallback: "UI Prototyping" },
+  { src: "/logos/tailwindcss.svg", alt: "Tailwind CSS", projectSlugs: ["policypay"] },
+];
+
+const POPUP_MAX_WIDTH = 330;
+
+export default function Specs({ onSelectProject }) {
+  const sectionRef = useRef(null);
+  const closeTimerRef = useRef(null);
+  const [activeSkill, setActiveSkill] = useState(null);
+
+  const cancelClose = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimerRef.current = setTimeout(() => {
+      setActiveSkill(null);
+    }, 150);
+  };
+
+  const handleSkillEnter = (logo, event) => {
+    cancelClose();
+    const sectionEl = sectionRef.current;
+    if (!sectionEl) return;
+
+    const sectionRect = sectionEl.getBoundingClientRect();
+    const itemRect = event.currentTarget.getBoundingClientRect();
+
+    // Position the connected-tab popup right above the hovered skill logo
+    const rawLeft = itemRect.left - sectionRect.left - 8;
+    const maxLeft = Math.max(16, sectionRect.width - POPUP_MAX_WIDTH - 16);
+    const clampedLeft = Math.min(Math.max(16, rawLeft), maxLeft);
+    const bottomFromSectionBottom = sectionRect.bottom - itemRect.top + 8;
+
+    const matchedProjects = logo.projectSlugs
+      .map((slug) => projects.find((p) => p.slug === slug))
+      .filter(Boolean);
+
+    setActiveSkill({
+      logo,
+      projects: matchedProjects,
+      left: clampedLeft,
+      bottom: bottomFromSectionBottom,
+    });
+  };
+
   return (
     <section
-      className="grid grid-cols-1 md:grid-cols-3 border-b border-white/10"
+      ref={sectionRef}
+      className="relative py-16 md:py-24 px-8 md:px-16 lg:px-24 border-b border-white/10"
       id="specs"
     >
-      {/* Section Header */}
-      <div className="p-8 md:p-12 border-b md:border-b-0 md:border-r border-white/10">
-        <h2 className="font-headline-md text-headline-md text-white dot-matrix mb-4">
+      <div className="mb-12">
+        <h2 className="font-headline-md text-headline-md text-white dot-matrix">
           SPECIFICATIONS
         </h2>
-        <p className="font-label-caps text-label-caps text-white/40">
-          HARDWARE & LOGIC STACK
-        </p>
       </div>
-      {/* Specs Grid */}
-      <div className="md:col-span-2 grid grid-cols-1 md:grid-cols-2">
-        <div className="p-8 md:p-12 border-b border-r border-white/10 glass-panel">
-          <div className="flex justify-between items-start mb-8">
-            <span className="font-label-caps text-label-caps text-white/40">
-              01 // CORE_LOGIC
-            </span>
-            <svg
-              className="w-5 h-5 text-white/40"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+
+      <Marquee
+        className="flex py-4"
+        duration={35}
+        pauseOnHover
+        paused={Boolean(activeSkill)}
+      >
+        {skillLogos.map((logo) => {
+          const isHovered = activeSkill?.logo.src === logo.src;
+          return (
+            <div
+              key={logo.src}
+              onMouseEnter={(e) => handleSkillEnter(logo, e)}
+              onMouseLeave={scheduleClose}
+              className="mx-8 md:mx-10 flex flex-col items-center gap-3 group select-none cursor-pointer"
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9 3v2m6-2v2M9 19v2m6-2v2M3 9h2m-2 6h2m14-6h2m-2 6h2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                width={64}
+                height={64}
+                className={`h-14 w-14 md:h-16 md:w-16 object-contain transition-all duration-200 ${
+                  isHovered
+                    ? "opacity-100 scale-110"
+                    : "opacity-70 group-hover:opacity-100"
+                }`}
               />
-            </svg>
-          </div>
-          <ul className="space-y-4">
-            <li className="flex items-center justify-between font-mono text-xs">
-              <span className="text-white/60 text-[14px]">PYTHON</span>
-              <span className="text-white text-[14px]">OPTIMIZED</span>
-            </li>
-            <li className="flex items-center justify-between font-mono text-xs">
-              <span className="text-white/60 text-[14px]">C++</span>
-              <span className="text-white text-[14px]">COMPILED</span>
-            </li>
-          </ul>
-        </div>
-        <div className="p-8 md:p-12 border-b border-white/10 glass-panel">
-          <div className="flex justify-between items-start mb-8">
-            <span className="font-label-caps text-label-caps text-white/40">
-              02 // FRAMEWORKS
-            </span>
-            <svg
-              className="w-5 h-5 text-white/40"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
-              />
-            </svg>
-          </div>
-          <div className="space-y-4">
-            <p className="font-body-md text-body-md text-white">
-              n8n // LangChain
-            </p>
-            <div className="h-[1px] w-full bg-white/10"></div>
-            <p className="font-label-caps text-[10px] text-white/40 italic">
-              CONTINUOUS INTEGRATION ENABLED
-            </p>
-          </div>
-        </div>
-        <div className="p-8 md:p-12 md:col-span-2 glass-panel">
-          <div className="flex justify-between items-start mb-8">
-            <span className="font-label-caps text-label-caps text-white/40">
-              03 // WEB STACK
-            </span>
-            <svg
-              className="w-5 h-5 text-white/40"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
-              />
-            </svg>
-          </div>
-          <div className="flex flex-wrap gap-4">
-            {WebStack.map((each) => (
-              <span className="px-4 py-2 border border-white/20 rounded-full font-label-caps text-[14px] text-white">
-                {each}
+              <span
+                className={`font-mono text-xs uppercase tracking-wider transition-colors ${
+                  isHovered
+                    ? "text-white"
+                    : "text-white/60 group-hover:text-white"
+                }`}
+              >
+                {logo.alt}
               </span>
-            ))}
-          </div>
-        </div>
-      </div>
+            </div>
+          );
+        })}
+      </Marquee>
+
+      {/* Connected-Tab Project Popup (sketched silhouette) */}
+      <AnimatePresence>
+        {activeSkill && (
+          <motion.div
+            key={activeSkill.logo.src}
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ type: "spring", stiffness: 420, damping: 30 }}
+            onMouseEnter={cancelClose}
+            onMouseLeave={scheduleClose}
+            style={{
+              left: activeSkill.left,
+              bottom: activeSkill.bottom,
+              maxWidth: POPUP_MAX_WIDTH,
+            }}
+            className="absolute z-40 w-max min-w-[260px] pb-2"
+          >
+            <div className="flex flex-col items-start drop-shadow-[0_14px_34px_rgba(0,0,0,0.9)]">
+              {/* Top Main Rounded Pill Card */}
+              <div className="w-full bg-[#0b0b0b] border border-white/25 rounded-t-[26px] rounded-br-[26px] rounded-bl-none px-5 py-3.5 flex flex-col gap-2.5">
+                {activeSkill.projects.length > 0 ? (
+                  activeSkill.projects.map((project) => (
+                    <div
+                      key={project.slug}
+                      className="flex items-center justify-between gap-4"
+                    >
+                      <span className="font-mono text-sm font-medium text-white truncate max-w-[190px]">
+                        {project.title.split("—")[0].trim()}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveSkill(null);
+                          onSelectProject?.(project);
+                        }}
+                        className="shrink-0 px-3.5 py-1 rounded-full border border-white/30 bg-white text-black font-mono text-xs font-semibold tracking-wider uppercase hover:bg-white/85 active:scale-95 transition-all cursor-pointer"
+                      >
+                        View
+                      </button>
+                    </div>
+                  ))
+                ) : (
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-xs text-white/70">
+                      {activeSkill.logo.fallback || "Core Skill"}
+                    </span>
+                    <span className="shrink-0 px-2.5 py-0.5 rounded-full border border-white/15 font-mono text-[10px] uppercase tracking-wider text-white/50">
+                      Stack
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom-Left Seamlessly Attached Skill Tab + Concave Inner Corner */}
+              <div className="flex items-start -mt-px">
+                <div className="bg-[#0b0b0b] border-x border-b border-white/25 rounded-b-[18px] px-4 py-1.5 inline-flex items-center gap-2">
+                  <img
+                    src={activeSkill.logo.src}
+                    alt=""
+                    className="w-3.5 h-3.5 object-contain opacity-90"
+                  />
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-white">
+                    {activeSkill.logo.alt}
+                  </span>
+                </div>
+                {/* Smooth concave corner fillet joining tab to main pill */}
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  className="-ml-px pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <path d="M0 0H16C7.163 0 0 7.163 0 16V0Z" fill="#0b0b0b" />
+                  <path
+                    d="M0.5 16C0.5 7.44 7.44 0.5 16 0.5"
+                    stroke="rgba(255,255,255,0.25)"
+                    strokeWidth="1"
+                  />
+                </svg>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

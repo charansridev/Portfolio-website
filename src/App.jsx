@@ -62,7 +62,7 @@ function App() {
         ) : (
           <>
             <Hero />
-            <Specs />
+            <Specs onSelectProject={handleSelectProject} />
             <Releases onSelectProject={handleSelectProject} />
             <Telemetry />
           </>

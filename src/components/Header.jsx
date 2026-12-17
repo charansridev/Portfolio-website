@@ -54,9 +54,13 @@ export default function Header() {
 
   return (
     <header className="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-16 bg-black/60 backdrop-blur-xl border-b border-white/10">
-      <div className="font-mono font-bold text-white tracking-tighter">
-        CHARAN_SRI_DEV // V1.0
-      </div>
+      <a
+        href="#init"
+        aria-label="Charan Sri Dev Home"
+        className="dot-matrix text-2xl leading-none uppercase tracking-tight text-white hover:text-white/80 transition-colors select-none"
+      >
+        CSD
+      </a>
       <nav className="hidden md:flex gap-8 items-center">
         <a className={getLinkClass('#init')} href="#init">INIT</a>
         <a className={getLinkClass('#specs')} href="#specs">SPECS</a>

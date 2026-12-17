@@ -1,3 +1,13 @@
+import { SpecialText } from "@/components/special-text";
+import { HighlightedText } from "@/components/highlighted-text";
+
+const HERO_BIO_LINES = [
+  ["| B.Tech CSE 2nd Year Student", "from NIAT Takshashila University\u00A0|"],
+  ["| Agentic AI &", "MERN Developer\u00A0|"],
+  ["| Architecting autonomous", "AI Agents and workflow\u00A0|"],
+  ["| Trying to solve Realworld", "Problems with Software\u00A0|"],
+];
+
 export default function Hero() {
   return (
     <section
@@ -6,19 +16,12 @@ export default function Hero() {
     >
       <div className="flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16 w-full max-w-6xl mx-auto">
         <div className="w-full lg:w-1/2 flex justify-center lg:justify-start relative order-2 lg:order-1">
-          <div className="relative border border-white/20 p-2 rounded-2xl bg-black/40 backdrop-blur-sm group hover:border-white/40 transition-colors w-full max-w-[400px]">
-            {/* Corner accent decorations */}
-            <div className="absolute -top-1 -left-1 w-3 h-3 border-t-2 border-l-2 border-white"></div>
-            <div className="absolute -top-1 -right-1 w-3 h-3 border-t-2 border-r-2 border-white"></div>
-            <div className="absolute -bottom-1 -left-1 w-3 h-3 border-b-2 border-l-2 border-white"></div>
-            <div className="absolute -bottom-1 -right-1 w-3 h-3 border-b-2 border-r-2 border-white"></div>
-
+          <div className="relative w-full max-w-[480px] lg:max-w-[520px] -mt-6 lg:-mt-16">
             <img
-              src="/nothing_hero_portrait.png"
+              src="/nothing_hero_portrait_nobg.png"
               alt="Charan Sri Dev - Nothing Theme Portrait"
-              className="w-full h-auto object-cover rounded-xl grayscale contrast-125 filter"
+              className="w-full h-auto block object-cover grayscale contrast-125 filter relative z-10"
             />
-            <div className="mt-3 flex justify-end items-center px-2 font-mono text-[10px] text-white/50 tracking-wider"></div>
           </div>
         </div>
 
@@ -27,14 +30,29 @@ export default function Hero() {
           <h1 className="font-headline-xl text-[64px] md:text-[100px] xl:text-[120px] text-white leading-none uppercase dot-matrix tracking-tighter">
             Charan
             <br />
-            Sri Dev.
+            <HighlightedText from="left" delay={0.3}>
+              Sri
+            </HighlightedText>{" "}
+            Dev.
           </h1>
-          <p className="font-body-lg text-body-lg text-white/80 max-w-xl">
-            | B.Tech CSE 2nd Year Student from NIAT Takshashila University |{" "}
-            <br /> | Agentic AI & MERN Developer | <br /> | Architecting
-            autonomous AI Agents and workflow | <br /> | Trying to solve
-            Realworld Problems with Software |
-          </p>
+          <div className="flex flex-col gap-1.5 text-sm md:text-[15px] text-white/80 max-w-2xl">
+            {HERO_BIO_LINES.map(([firstHalf, secondHalf]) => (
+              <p key={firstHalf} className="leading-relaxed">
+                <SpecialText
+                  speed={8}
+                  className="!inline !h-auto !leading-relaxed"
+                >
+                  {firstHalf}
+                </SpecialText>{" "}
+                <SpecialText
+                  speed={8}
+                  className="!inline !h-auto !leading-relaxed"
+                >
+                  {secondHalf}
+                </SpecialText>
+              </p>
+            ))}
+          </div>
         </div>
       </div>
       {/* Structural Grid Lines Decor */}
